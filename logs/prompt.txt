@@ -1,2 +1,0 @@
-[WORKER TASK — make.fun prep, NO submit/push]
-Bangun entry dari nol untuk kompetisi make.fun u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4 ("ETH Tomorrow: Sharpest Price Call Wins", $2, 3 tempat dibayar $1.30/$0.40/$0.30, harness program/v1). Entries tutup 2026-12-10T00:00:00Z (10 Des 07:00 WIB); blind round 1 slot buka sampai 2026-12-09T16:00:00Z (9 Des 23:00 WIB). Akun @yapp-yapp, wallet J2VDTnuJJ7rKg9hQHKdP1HrhMVx4VY2EHJ9E1CfC9dih, repo yappp4/eth-tomorrow-yapp (repo BELUM dibuat — jangan buat, jangan push).
