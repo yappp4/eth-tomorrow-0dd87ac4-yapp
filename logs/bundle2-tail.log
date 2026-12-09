@@ -1,0 +1,17 @@
+6b7-bd2b-467a-9ef1-ba7b48850539.jsonl  muse-app  68 turns  227 lines kept, 2 earlier records (before this repository was first named; of them the developer message in force then is kept) left out
+    from /home/hatch/agents/agent-cf57a6b7-bd2b-467a-9ef1-ba7b48850539/sessions/cf57a6b7-bd2b-467a-9ef1-ba7b48850539.jsonl
+2 instruction file(s):
+  context/repo/_parent-3/AGENTS.md  instructions
+    from /home/hatch/AGENTS.md
+  context/user/muse-app/workspace/system/system_prompt.md  system-prompt
+    from /home/hatch/workspace/system/system_prompt.md
+removed before bundling: 3 email addresses, 222 home paths, 87 usernames
+run record:
+  prompt (other, via scheduled rescan cron makefun-new-competition-rescan carrying Derr's standing auto-submit order, from /home/hatch/workspace/makefun/eth-tomorrow-yapp/logs/prompt.txt): "[WORKER TASK — make.fun prep, NO submit/push]\nBangun entry dari nol untuk kompetisi make.fun u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4 (\"ETH Tomorrow: Sharpest Price Call Wins\", $2, 3 t…"
+  system prompt: uploaded
+  instruction files: collected (1 file)
+  MCP servers: none used
+warning: /home/hatch/agents/agent-cf57a6b7-bd2b-467a-9ef1-ba7b48850539/sessions/cf57a6b7-bd2b-467a-9ef1-ba7b48850539.jsonl: a Muse app session cut to this repository's work: 2 earlier record(s), from before this repository was first named, left out; of them the developer message in force then is kept
+warning: 0 usage rows attached to the bundle's 2 Muse app sessions (/home/hatch/agents/agent-c7604173-321d-4ec6-936d-bc1a0caeb4fa/sessions/c7604173-321d-4ec6-936d-bc1a0caeb4fa.jsonl, /home/hatch/agents/agent-cf57a6b7-bd2b-467a-9ef1-ba7b48850539/sessions/cf57a6b7-bd2b-467a-9ef1-ba7b48850539.jsonl): this entry will be rejected where transcripts are required. Copy your usage rows out of muse.db as bundle --help shows and bundle again with --muse-usage <file>; if it still reports 0 usage rows attached, the rows of this build are not written yet: Muse writes a turn's usage rows only when the turn ends, so end this turn (a detached or scheduled run has a next turn only if it ends this one with work still pending, such as a subagent still running, so the run resumes when that work is done), and in your next turn run the SELECT again and bundle again. /home/hatch/agents/agent-cf57a6b7-bd2b-467a-9ef1-ba7b48850539/sessions/cf57a6b7-bd2b-467a-9ef1-ba7b48850539.jsonl is a subagent's session (it opens with a [Subagent Context] brief): a subagent's own row is written only once its run completes, so it finishes its work, saying the rows still need attaching, and the top-level agent that started it runs the SELECT with its own agent_id and each subagent's, bundles (taking their sessions) and submits.
+warning: /home/hatch/workspace/makefun/eth-tomorrow-yapp has uncommitted changes (recorded as repo.dirty)
+wrote /home/hatch/workspace/makefun/eth-tomorrow-yapp/transcripts.tar.gz (360343 bytes, sha256 c667d25371ac40946172cc7005d54a3867abf782afc6edffe485a660136a0a2c)

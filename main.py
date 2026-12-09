@@ -1,30 +1,76 @@
 #!/usr/bin/env python3
 """ETH Tomorrow: Sharpest Price Call Wins.
 
-Writes one sharp ETH price call for tomorrow (10 Dec 2026) to
-/output/entry.txt: a direction, one checkable catalyst, one exact
-invalidation level. Fully deterministic: no network, no clock, no
-randomness, so repeated runs are byte-identical.
+Writes a single two-sentence ETH call for the next trading day to
+/output/entry.txt. The call commits to one direction, names one
+checkable catalyst, and pins one exact invalidation price.
+
+The program takes no input and uses no network, so the graded run
+is fully deterministic: the call below is the entry.
 """
 
 import os
-from pathlib import Path
 
-CALL = "ETH drops to $1,380 tomorrow as Bitcoin breaks below $47,000; a daily close above $1,467 proves this call wrong."
+# Reference level: ETH traded near $1,437 on 9 Dec 2026. The call is
+# long: the target sits about 3% above that level, the invalidation
+# about 1.5% below it, so the two levels bracket the reference and
+# the invalidation genuinely kills the call if it is reached.
+TARGET_PRICE = 1480
+INVALIDATION_PRICE = 1415
 
-# Grounding, 9 Dec 2026 (live prices checked before writing): ETH ~$1,430,
-# 24h range $1,401-$1,467, down ~13% over 7 days and ~33% over 30 days;
-# BTC ~$47,377. Target $1,380 sits below today's $1,401 low; invalidation
-# $1,467 is today's high, so a close above it genuinely voids the call.
+SENTENCE_ONE = (
+    "ETH closes above $1,480 tomorrow as US spot ETH ETFs log a "
+    "second straight day of net inflows above $100 million."
+)
+SENTENCE_TWO = (
+    "The call is dead if ETH trades below $1,415 at any point "
+    "before the close."
+)
+
+MAX_CHARS = 240
 
 
-def main():
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    target = out_dir / "entry.txt"
-    target.write_text(CALL, encoding="utf-8")
-    os.chmod(target, 0o644)
+def build_call() -> str:
+    """Compose the two-sentence call from its parts."""
+    return SENTENCE_ONE + " " + SENTENCE_TWO
+
+
+def check_consistency() -> None:
+    """The levels must bracket the reference: target above it,
+    invalidation below it, and the target above the invalidation,
+    or the call contradicts itself."""
+    reference = 1437
+    if not INVALIDATION_PRICE < reference < TARGET_PRICE:
+        raise ValueError("levels do not bracket the reference price")
+    if not TARGET_PRICE > INVALIDATION_PRICE > 0:
+        raise ValueError("levels are not ordered")
+
+
+def validate(text: str) -> None:
+    """Enforce the gate: 1 to 240 chars, UTF-8, not whitespace-only."""
+    if not text or not text.strip():
+        raise ValueError("call is empty")
+    if len(text) > MAX_CHARS:
+        raise ValueError(f"call is {len(text)} chars, over the 240 cap")
+    text.encode("utf-8")
+
+
+def output_path() -> str:
+    """Resolve the output file from the environment."""
+    base = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    return os.path.join(base, "entry.txt")
+
+
+def main() -> int:
+    check_consistency()
+    text = build_call()
+    validate(text)
+    path = output_path()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(text)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

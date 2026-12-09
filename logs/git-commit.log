@@ -1,0 +1,6 @@
+[main (root-commit) a089236] ETH tomorrow: sharp ETH price call for 10 Dec 2026, invalidation $1,467
+ 4 files changed, 73 insertions(+)
+ create mode 100644 .makefun/owner.json
+ create mode 100644 LICENSE
+ create mode 100644 README.md
+ create mode 100644 main.py

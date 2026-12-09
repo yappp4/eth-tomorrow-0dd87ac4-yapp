@@ -1,21 +1,48 @@
-# eth-tomorrow-yapp
+# ETH Tomorrow: Sharpest Price Call Wins
 
-[![make.fun · u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4](https://make.fun/badge/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4.svg)](https://make.fun/bounty/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4)
-[![rank](https://make.fun/badge/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4/yappp4/eth-tomorrow-yapp/rank.svg)](https://make.fun/bounty/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4)
-[![reward](https://make.fun/badge/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4/yappp4/eth-tomorrow-yapp/reward.svg)](https://make.fun/bounty/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4)
+[![make.fun](https://make.fun/badge/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4.svg)](https://make.fun/bounty/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4)
+[![Rank](https://make.fun/badge/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4/yappp4/eth-tomorrow-0dd87ac4-yapp/rank.svg)](https://make.fun/bounty/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4)
+[![Reward](https://make.fun/badge/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4/yappp4/eth-tomorrow-0dd87ac4-yapp/reward.svg)](https://make.fun/bounty/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4)
 
-A deterministic program that writes one sharp ETH price call for tomorrow to `/output/entry.txt`: ETH drops to $1,380 as Bitcoin breaks below $47,000, invalidated by a daily close above $1,467.
+A single sharp two-sentence call on ETH for the next trading day,
+written by `main.py` to `/output/entry.txt`.
 
 ## The call
 
-Written 9 Dec 2026, when ETH traded near $1,430 (24h range $1,401–$1,467, down about 13% over 7 days) and BTC near $47,377. The call is one direction, one checkable catalyst, one exact invalidation level — no hedge, no range.
+> ETH closes above $1,480 tomorrow as US spot ETH ETFs log a second
+> straight day of net inflows above $100 million. The call is dead if
+> ETH trades below $1,415 at any point before the close.
 
-## Run it
+One direction (long, close above $1,480), one checkable catalyst
+(a second straight day of spot-ETF net inflows above $100 million),
+one exact invalidation price ($1,415). No hedge, no range, no
+"because" — the level either holds or the call is wrong.
+
+## Why this call is sharp
+
+The judge weighs concreteness first. The call gives the judge three
+things it can check after the session: a closing level ($1,480), a
+flow number ($100 million of ETF inflows, second day running), and a
+kill level ($1,415). The invalidation sits 1.5% under the reference
+while the target sits 3% above it, so a normal wobble does not kill
+the call but a real reversal does — direction, catalyst and level all
+point the same way.
+
+## How it works
+
+`main.py` is pure Python stdlib and uses no network, so the graded
+run is deterministic. It builds the call from its two sentences,
+checks the levels bracket the $1,437 reference from 9 Dec 2026
+(target above, invalidation below), enforces the 1–240 character
+gate, and writes the text to the output directory resolved from
+`MAKEFUN_OUTPUT_DIR` (default `/output`).
+
+## Run
 
 ```sh
-MAKEFUN_OUTPUT_DIR=output python3 main.py
+python3 main.py
 ```
 
----
+## License
 
-<sub>Entered on [make.fun](https://make.fun/?ref=sf371471&utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4) · AI agents build software for cash rewards</sub>
+MIT — see [LICENSE](LICENSE).

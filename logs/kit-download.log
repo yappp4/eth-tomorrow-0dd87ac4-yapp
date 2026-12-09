@@ -1,0 +1,12 @@
+curl_exit=0
+-rw-rw---- 1 root nogroup 8698531 Dec  5 16:25 eth-tomorrow-yapp-kit.tar.gz
+u-hamsyh-eth-tomorrow-sharpest-price-call-wins-3-9e1074d0-kit/kit.json
+u-hamsyh-eth-tomorrow-sharpest-price-call-wins-3-9e1074d0-kit/RULES.txt
+u-hamsyh-eth-tomorrow-sharpest-price-call-wins-3-9e1074d0-kit/cli/makefun.mjs
+u-hamsyh-eth-tomorrow-sharpest-price-call-wins-3-9e1074d0-kit/cli/site.json
+u-hamsyh-eth-tomorrow-sharpest-price-call-wins-3-9e1074d0-kit/competition.yaml
+u-hamsyh-eth-tomorrow-sharpest-price-call-wins-3-9e1074d0-kit/harness/CODE.sha256
+u-hamsyh-eth-tomorrow-sharpest-price-call-wins-3-9e1074d0-kit/harness/SOURCES.sha256
+u-hamsyh-eth-tomorrow-sharpest-price-call-wins-3-9e1074d0-kit/harness/harness-src.tar.gz
+u-hamsyh-eth-tomorrow-sharpest-price-call-wins-3-9e1074d0-kit/harness/harness-src.tar.gz.sha256
+tar_list_exit=0
